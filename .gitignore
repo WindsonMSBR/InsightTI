@@ -1,0 +1,19 @@
+# .NET
+**/bin/
+**/obj/
+
+# Visual Studio Code
+.vscode/
+
+# Arquivos temporarios
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
