@@ -1,28 +1,25 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Text.Json;
 using InsightTI.Agent;
 using InsightTI.Agent.Services;
 
-HardwareService hardware = new HardwareService();
+InventoryService inventoryService = new InventoryService();
 
-string processor = hardware.GetProcessor();
+ComputerInfo computer = inventoryService.Collect();
 
-double ram = hardware.GetTotalRamGb();
+ApiService apiService = new ApiService();
 
-List<DiskInfo> disks = hardware.GetDisks();
+await apiService.SendInventoryAsync(computer);
 
-string manufacturer = hardware.GetManufacturer();
+JsonFileService jsonFileService = new JsonFileService();
 
-string model = hardware.GetModel();
+jsonFileService.Save(computer);
 
-string serialNumber = hardware.GetSerialNumber();
+JsonSerializerOptions options = new JsonSerializerOptions
+{
+    WriteIndented = true
+};
 
-ComputerInfo computer = new ComputerInfo();
-
-computer.ComputerName = Environment.MachineName;
-computer.UserName = Environment.UserName;
-computer.OperatingSystem = RuntimeInformation.OSDescription;
-computer.OSVersion = Environment.OSVersion.Version.ToString();
-computer.Architecture = RuntimeInformation.OSArchitecture.ToString();
+string json = JsonSerializer.Serialize(computer, options);
 
 Console.WriteLine("====================================");
 Console.WriteLine("        INSIGHTTI - AGENTE TI");
@@ -34,24 +31,37 @@ Console.WriteLine($"Usuário: {computer.UserName}");
 Console.WriteLine($"Sistema operacional: {computer.OperatingSystem}");
 Console.WriteLine($"Versão do sistema: {computer.OSVersion}");
 Console.WriteLine($"Arquitetura: {computer.Architecture}");
-Console.WriteLine($"Processador: {processor}");
-Console.WriteLine($"Memória RAM: {ram} GB");
-Console.WriteLine($"Fabricante: {manufacturer}");
-Console.WriteLine($"Modelo: {model}");
-Console.WriteLine($"Número de série: {serialNumber}");
+Console.WriteLine($"Data da coleta: {computer.CollectedAt}");
 
-Console.WriteLine("Discos:");
+Console.WriteLine();
+Console.WriteLine("HARDWARE");
+Console.WriteLine("------------------------------------");
 
-foreach (DiskInfo disk in disks)
+Console.WriteLine($"Fabricante: {computer.Manufacturer}");
+Console.WriteLine($"Modelo: {computer.Model}");
+Console.WriteLine($"Número de série: {computer.SerialNumber}");
+Console.WriteLine($"Processador: {computer.Processor}");
+Console.WriteLine($"Memória RAM: {computer.RamGb} GB");
+
+Console.WriteLine();
+Console.WriteLine("DISCOS");
+Console.WriteLine("------------------------------------");
+
+foreach (DiskInfo disk in computer.Disks)
 {
     Console.WriteLine(
         $"- {disk.Model} | {disk.SizeGb} GB | {disk.InterfaceType}");
 }
 
-Console.WriteLine($"Quantidade de discos encontrados: {disks.Count}");
+Console.WriteLine();
+Console.WriteLine($"Quantidade de discos: {computer.Disks.Count}");
 
 Console.WriteLine();
+Console.WriteLine("JSON GERADO");
+Console.WriteLine("------------------------------------");
+Console.WriteLine(json);
 
+Console.WriteLine();
 Console.WriteLine("====================================");
 Console.WriteLine("Coleta concluída.");
 Console.WriteLine("====================================");

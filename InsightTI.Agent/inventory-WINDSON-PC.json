@@ -1,0 +1,20 @@
+{
+  "ComputerName": "WINDSON-PC",
+  "UserName": "Windson",
+  "OperatingSystem": "Microsoft Windows 10.0.26200",
+  "OSVersion": "10.0.26200.0",
+  "Architecture": "X64",
+  "Processor": "AMD Ryzen 5 6600H with Radeon Graphics         ",
+  "RamGb": 15.24,
+  "Manufacturer": "Dell Inc.",
+  "Model": "Dell G15 5525",
+  "SerialNumber": "1BJ6NY3",
+  "Disks": [
+    {
+      "Model": "KBG50ZNS512G NVMe KIOXIA 512GB",
+      "SizeGb": 476.94,
+      "InterfaceType": "SCSI"
+    }
+  ],
+  "CollectedAt": "2026-08-22T21:05:16.5159638-03:00"
+}
